@@ -22,7 +22,7 @@ var PORTAL = {
   unitName: "ASTRAL",
 
   // Sivu-välilehden otsikko selaimessa
-  pageTitle: "ASTRAL EMS – Hakemusportaali",
+  pageTitle: "HUS ASTRAL Rekrytointi",
 
   // Teksti yhteenvetosivun vahvistusruudussa ennen lähetystä
   consentText: "Vahvistan, että antamani tiedot ovat totuudenmukaisia ja että noudatan palvelimen sääntöjä sekä ASTRAL EMS:n toimintaohjeita.",
