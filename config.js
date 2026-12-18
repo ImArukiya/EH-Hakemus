@@ -32,7 +32,7 @@ var PORTAL = {
 
   // Logo-tiedoston nimi (laita logo samaan kansioon kuin index.html)
   // Tuetut tiedostotyypit: .png  .svg  .webp  .jpg
-  logoFile: "assets/logo.png",
+  logoFile: "assets/Logo.png",
 
 };
 
