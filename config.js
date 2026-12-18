@@ -25,7 +25,7 @@ var PORTAL = {
   pageTitle: "HUS ASTRAL Rekrytointi",
 
   // Teksti yhteenvetosivun vahvistusruudussa ennen lähetystä
-  consentText: "Vahvistan, että antamani tiedot ovat totuudenmukaisia ja että noudatan palvelimen sääntöjä sekä ASTRAL EMS:n toimintaohjeita.",
+  consentText: "Vahvistan, että antamani tiedot ovat totuudenmukaisia ja että noudatan palvelimen sääntöjä sekä HUS:n toimintaohjeita.",
 
   // Teksti onnistuneen lähetyksen jälkeen
   successMessage: "Rekrytointitiimi käsittelee sen ja ottaa yhteyttä Discordissa.",
@@ -50,11 +50,11 @@ var SETTINGS = {
   discordWebhook: "https://discord.com/api/webhooks/1581640175916945531/-E1_4U5U2Sz6pEkXXG6qnwrzHXbx9DiEh8Z6oX8pCGroaYqBNMrGUf378VsGS3u_eQOR",
 
   // Discord-webhook-viestien lähettäjänimi
-  discordUsername: "ASTRAL EMS Rekrytointi",
+  discordUsername: "HUS Rekrytointi",
 
   // URL josta Discord hakee thumbnail-kuvan yhteenvetoviestiin.
   // Voi olla sama kuin logoFile jos logo on verkossa, muuten jätä tyhjäksi ("").
-  discordThumbnailUrl: "https://astralems.github.io/ASTRALEMS/logo.webp",
+  discordThumbnailUrl: "https://www.hus.fi/themes/custom/hus_emulsify/images/fallback-images/default.png",
 
   // Emoji tai teksti Discord-yhteenvetoviestin otsikossa
   discordEmoji: "📋",
