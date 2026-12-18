@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title id="pg-title">Hakemusportaali</title>
+<meta name="theme-color" content="#024a85">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f0fafb;--p1:#ffffff;--p2:#e0f5f6;--ln:#b8dfe1;--l2:#80c4c8;--tx:#024a85;--mu:#2a6b8a;--rd:#024a85;--rl:#00adb4;--f:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--s:"Instrument Serif",Georgia,serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,::before,::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.6 var(--f);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--p1);z-index:40}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rl);outline-offset:2px}
+.app{display:grid;grid-template-columns:310px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;align-self:start;background:var(--p1);border-right:1px solid var(--ln);padding:30px 20px;display:flex;flex-direction:column;gap:28px}
+.br{display:flex;flex-direction:column;align-items:center;gap:10px;padding-bottom:4px}
+.lg{width:96px;height:96px;display:grid;place-items:center}
+.lg img{width:100%;height:100%;object-fit:contain;border-radius:8px}
+#brand-name{font-size:15px;font-weight:700;letter-spacing:.22em;text-align:center;color:var(--tx)}
+.pr{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-bottom:8px}.pr b{color:var(--tx);font-weight:600}
+.bar{height:3px;background:var(--ln);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--rd);transition:width .5s}
+.nv{display:grid;gap:2px;transition:opacity .3s}
+.nv button{display:grid;grid-template-columns:26px 1fr 16px;gap:8px;align-items:center;text-align:left;background:0;border:0;color:var(--mu);padding:10px 12px;border-radius:8px;transition:.2s}
+.nv button:hover{background:var(--p2);color:var(--tx)}.nv .on{background:var(--p2);color:var(--tx);box-shadow:inset 2px 0 var(--rd)}
+.nn{font-size:12px;letter-spacing:.08em}.nt{font-size:14px;line-height:1.3}.nt small{display:block;font-size:11px;letter-spacing:.12em;color:var(--mu)}
+.st{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--l2);position:relative}
+.part .st{border-color:var(--rd);background:linear-gradient(90deg,var(--rd) 50%,transparent 50%)}
+.done .st{background:var(--rd);border-color:var(--rd)}.done .st::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.sn{margin:auto 0 0;color:var(--mu);font-size:12px}
+main{padding:64px clamp(20px,5vw,72px) 72px;max-width:880px;width:100%;margin:0 auto}
+.ia{animation:ri .45s cubic-bezier(.2,.7,.2,1) both}@keyframes ri{from{opacity:0;transform:translateY(12px)}}
+.hd{margin-bottom:40px}.mt{display:flex;align-items:center;gap:14px}.no{color:var(--mu);font-size:13px}
+.tag{font:500 11px/1 var(--f);letter-spacing:.14em;color:var(--mu);border:1px solid var(--l2);padding:5px 8px;border-radius:5px;display:inline-block}.tag.ic{color:var(--rl);border-color:#007a80}
+h1{font:400 clamp(36px,5.2vw,54px)/1.06 var(--s);margin:16px 0 12px;letter-spacing:-.01em}.ds{color:var(--mu);margin:0;max-width:56ch}
+.fd{margin:0 0 28px}.l{display:block;font-weight:500;margin-bottom:8px}.rq .l::after{content:"*";color:var(--rl);margin-left:5px}
+.sit{border-left:2px solid var(--rl);padding-left:16px;margin:0 0 14px;color:#02426e;max-width:64ch}.hn{color:var(--mu);font-size:13px;margin:-2px 0 10px}
+.in{width:100%;background:var(--p1);border:1px solid var(--ln);color:var(--tx);border-radius:10px;padding:13px 15px;font:inherit;outline:0;transition:.2s}
+.in:focus,.dd.open .in{border-color:var(--rl);background:var(--p2);box-shadow:0 0 0 3px rgba(0,173,180,.18)}
+textarea.in{min-height:140px;resize:vertical}.bad .in,.bad .rd{border-color:#024a85}
+.er{color:#023a6a;font-size:13px;margin-top:6px}.er:empty{display:none}
+.ct{display:flex;justify-content:space-between;color:var(--mu);font-size:12px;margin-top:6px}.wn2{color:var(--rl)}
+.dd{position:relative}.dd-b{text-align:left;display:flex;justify-content:space-between;align-items:center}
+.dd-b::after{content:"";width:7px;height:7px;border:solid var(--mu);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-top:-3px;transition:.2s}.dd.open .dd-b::after{transform:rotate(-135deg);margin-top:3px}
+.dd ul{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:var(--p2);border:1px solid var(--l2);border-radius:10px;box-shadow:0 20px 40px rgba(0,26,84,.15);opacity:0;transform:translateY(-6px);pointer-events:none;transition:.18s}
+.dd.open ul{opacity:1;transform:none;pointer-events:auto}.dd li{padding:10px 12px;border-radius:7px;cursor:pointer}.dd li:hover{background:var(--ln)}.dd li.sel{color:var(--rl)}.ph{color:#7a90b0}
+.rg{display:grid;gap:8px}.rd{display:flex;gap:12px;align-items:center;position:relative;padding:12px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--p1);cursor:pointer;transition:.2s}
+.rd:hover{border-color:var(--l2)}.rd:has(:checked){border-color:var(--rd);background:#e0f5f6}.rd input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.rd i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--l2);display:grid;place-items:center;transition:.2s}
+.rd i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--rd);transform:scale(0);transition:.2s}
+.rd :checked+i{border-color:var(--rd)}.rd :checked+i::after{transform:scale(1)}.rd input:focus-visible+i{box-shadow:0 0 0 3px rgba(0,173,180,.25)}
+.ck{margin-top:8px}.ck i{border-radius:5px}.ck i::after{border-radius:2px}
+.act{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:26px;border-top:1px solid var(--ln)}
+.bt{background:var(--rd);border:1px solid var(--rd);color:#ffffff;padding:12px 24px;border-radius:9px;font-weight:500;transition:.2s}.bt:hover{background:#00adb4;border-color:#00adb4}
+.bt.gh{background:0;border-color:var(--l2);color:var(--tx)}.bt.gh:hover{background:var(--p2)}.bt:disabled{opacity:.35;pointer-events:none}.sm{padding:7px 14px;font-size:13px}
+.mf{display:flex;justify-content:space-between;margin-top:40px;color:var(--mu);font-size:12px}.lk{background:0;border:0;color:var(--mu);text-decoration:underline;padding:0;font-size:12px}.lk:hover{color:var(--rl)}
+.rv{border:1px solid var(--ln);background:var(--p1);border-radius:14px;padding:4px 24px 8px;margin-bottom:16px}
+.rh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--ln)}.rh h2{font:400 24px var(--s);margin:8px 0 0}
+.rv dl{margin:0}.rv dl>div{padding:14px 0;border-bottom:1px solid var(--ln)}.rv dl>div:last-child{border:0}
+dt{color:var(--mu);font-size:13px;margin-bottom:3px}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}dd em{display:block;color:#8b0000;font-size:13px;font-style:normal}
+.wn{border:1px solid var(--ln);background:#e0f5f6;color:var(--tx);padding:14px 16px;border-radius:10px;margin-bottom:20px}
+.md{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(0,26,84,.45);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:.25s}.md.on{opacity:1;pointer-events:auto}
+.mb{background:var(--p1);border:1px solid var(--l2);border-radius:14px;padding:28px;max-width:430px;box-shadow:0 30px 80px rgba(0,26,84,.2);transform:translateY(14px) scale(.97);transition:.25s}.md.on .mb{transform:none}
+.mb h3{font:400 28px var(--s);margin:0 0 8px}.mb p{color:var(--mu);margin:0 0 24px}.ma{display:flex;justify-content:flex-end;gap:10px}
+#ts{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--p1);border:1px solid var(--l2);padding:11px 18px;border-radius:9px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:70;color:var(--tx);box-shadow:0 4px 20px rgba(0,26,84,.12)}#ts.on{opacity:1;transform:translate(-50%,0)}
+.ok{text-align:center;padding-top:40px}.ok svg{width:108px;height:108px;margin-bottom:24px}
+.ok circle{stroke-dasharray:290;stroke-dashoffset:290;animation:dr 1s .1s forwards}.ok path{stroke-dasharray:62;stroke-dashoffset:62;animation:dr .6s 1s forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.ok .ds{margin:0 auto 28px}.rf{display:inline-block;border:1px solid var(--l2);border-radius:10px;padding:12px 22px;margin-bottom:24px;color:var(--mu)}.rf b{color:var(--tx);letter-spacing:.14em;margin-left:12px}
+.fin .nv{opacity:.4;pointer-events:none}
+.time-card{display:flex;justify-content:space-between;align-items:center;gap:16px;border:1px solid var(--l2);background:var(--p1);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.time-card span{color:var(--mu);font-size:13px}.time-card b{font-size:18px;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+@media(max-width:860px){.app{display:block}
+.side{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;height:auto;padding:14px 16px 10px;gap:10px 14px;display:grid;grid-template-columns:1fr auto;align-items:center;border:0;border-bottom:1px solid var(--ln)}
+.sn,.pr span{display:none}.pr{margin:0 0 6px;justify-content:flex-end}.pg{min-width:84px}
+.br{flex-direction:row;gap:10px;padding-bottom:0}.lg{width:36px;height:36px}#brand-name{font-size:13px}
+.nv{grid-column:1/-1;display:flex;overflow-x:auto;gap:4px;scrollbar-width:none}.nv button{display:flex;flex:none;gap:8px;padding:8px 10px}.nt{display:none}.nv .on .nt{display:block}.nt small{display:none}
+main{padding:36px 18px 64px}.in{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body>
+<div class="app">
+<aside class="side"><div class="br"><div class="lg"><img id="brand-logo" src="" alt=""></div><span id="brand-name"></span></div>
+<div class="pg"><div class="pr"><span>Edistyminen</span><b id="pc">0%</b></div><div class="bar"><i id="pb"></i></div></div>
+<nav class="nv" id="nv" aria-label="Hakemuksen osiot"></nav><p class="sn">Vastaukset tallentuvat automaattisesti tähän selaimeen.</p></aside>
+<main id="main"></main></div>
+<div class="md" id="md"></div><div id="ts" role="status"></div>
+<script src="config.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mem={},st={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]??null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}},del(k){try{localStorage.removeItem(k)}catch(e){delete mem[k]}}};
+
+/* ===== BRIDGE: translate config.js plain objects → internal engine format ===== */
+/* Apply PORTAL settings to the page */
+document.title = PORTAL.pageTitle;
+document.getElementById('pg-title').textContent = PORTAL.pageTitle;
+document.getElementById('brand-logo').src = PORTAL.logoFile;
+document.getElementById('brand-logo').alt = PORTAL.unitName;
+document.getElementById('brand-name').textContent = PORTAL.unitName;
+
+/* Shared option lists referenced by showIf conditions */
+const _XP = ["Ei aiempaa kokemusta","Alle 6 kuukautta","6–12 kuukautta","1–2 vuotta","2–4 vuotta","Yli 4 vuotta"];
+const _SV = ["Alle viikko","1–4 viikkoa","1–3 kuukautta","Yli 3 kuukautta"];
+const _HR = ["Alle 5 tuntia","5–10 tuntia","10–20 tuntia","Yli 20 tuntia"];
+
+/* Experience-level helpers (operate on the live answers object) */
+const _lv  = a => (a.sr ? _XP.indexOf(a.sr) : -1);
+const _nw  = a => _lv(a) >= 0 && _lv(a) < 2;
+const _vt  = a => _lv(a) >= 3;
+const _nsv = a => !!a.hr && _SV.indexOf(a.hr) < 2;
+const _SM  = a => (_nw(a) ? 100 : _vt(a) ? 200 : 150);
+
+/* Map showIf string names → condition functions */
+const _CONDITIONS = {
+  isNewPlayer:              a => _nw(a),
+  isVeteranPlayer:          a => _vt(a),
+  isNotNewPlayer:           a => !_nw(a),
+  isMiddleTier:             a => !_nw(a) && !_vt(a),
+  isNewFiveM:               a => a.fv === _XP[0],
+  hasShortServerTime:       a => _nsv(a),
+  hasLessExp:               a => _lv(a) >= 1,
+  hasPriorRoleExp:          a => !!a.em && a.em !== 'Ei' && !!FM['em'] && vis(FM['em']),
+  hasBan:                   a => !!a.bn && a.bn !== 'Ei' && !!FM['bn'] && vis(FM['bn']),
+  hasNoMic:                 a => !!a.mc && a.mc !== 'Kyllä' && !!FM['mc'] && vis(FM['mc']),
+  hasDualRole:              a => !!a.dl && a.dl !== 'Ei' && !!FM['dl'] && vis(FM['dl']),
+  hasNoLicense:             a => /\bei\b|ilman/i.test(a.lic || ''),
+  hasCriminalRecord:        a => !!a.rr && a.rr !== 'Ei merkintöjä',
+  hasSeriousCriminalRecord: a => a.rr === 'Merkittäviä merkintöjä',
+  hasRoleExp:               a => !!a.exp && a.exp !== 'Ei lainkaan',
+  hasNoRoleExp:             a => a.exp === 'Ei lainkaan',
+  lowWeeklyHours:           a => a.wk === _HR[0],
+};
+
+/* Type name → single-letter internal code */
+const _TYPES = { text:'t', number:'n', textarea:'a', dropdown:'s', radio:'r' };
+
+/* Convert a config.js question object to internal field format */
+function _buildField(q) {
+  const f = {
+    t: _TYPES[q.type] || 't',
+    k: q.id,
+    l: q.label,
+    r: q.required !== false ? 1 : 0,
+  };
+  if (q.placeholder)        f.p   = q.placeholder;
+  if (q.hint)               f.h   = q.hint;
+  if (q.scenario)           f.q   = q.scenario;
+  if (q.options)            f.o   = q.options;
+  if (q.minLength)          f.m   = q.minLength;
+  if (q.maxLength)          f.x   = q.maxLength;
+  if (q.minValue !== undefined) f.min = q.minValue;
+  if (q.maxValue !== undefined) f.max = q.maxValue;
+  if (q.showIf) { const c = _CONDITIONS[q.showIf]; if (c) f.i = c; }
+  /* Format-level validation kept here, not in config */
+  if (q.id === 'dc')  { f.re = /^\S{2,40}$/;    f.e = 'Anna käyttäjänimi ilman välilyöntejä.'; }
+  if (q.id === 'did') { f.re = /^\d{17,20}$/;    f.e = 'Discord ID koostuu 17–20 numerosta.'; }
+  if (q.id === 'nm')  { f.re = /^\S+(\s+\S+)+$/; f.e = 'Anna sekä etu- että sukunimi.'; }
+  if (q.id === 'age') { f.min = SETTINGS.minimumAge; f.h = 'Hakijan vähimmäisikä on ' + SETTINGS.minimumAge + ' vuotta.'; }
+  return f;
+}
+
+/* Build internal CFG, S, FM from PORTAL + SETTINGS + SECTIONS */
+const CFG = {
+  minAge:     SETTINGS.minimumAge,
+  webhookUrl: SETTINGS.discordWebhook,
+  key:        'hakemus-' + PORTAL.unitName.toLowerCase().replace(/\s+/g,'-') + '-v1',
+};
+
+const S = SECTIONS.map((sec, i) => ({
+  n: String(i + 1).padStart(2, '0'),
+  g: sec.tag,
+  t: sec.title,
+  d: sec.description,
+  f: sec.questions.map(_buildField),
+}));
+
+const FM = {};
+S.forEach(s => s.f.forEach(f => FM[f.k] = f));
+
+/* Situation questions: minLength adapts to experience tier at runtime */
+const _scenarioSection = S.find(s => s.f.some(f => f.k === 's1'));
+if (_scenarioSection) _scenarioSection.f.forEach(f => { if (f.m) f.m = _SM; });
+
+/* tier() used by webhook payload */
+const tier = a => _nw(a) ? 'tulokas' : _vt(a) ? 'kokenut' : 'keskitaso';
+
+/* ===== TILA JA VALIDOINTI ===== */
+let ans={},cur=0,touched={},consent=false,done=null,tm,tt,stx='Tallentuu automaattisesti',restored=false,formStartedAt=Date.now(),timeTimer=null;
+const vis=f=>!f.i||f.i(ans),vf=s=>s.f.filter(vis),mn=f=>typeof f.m==='function'?f.m(ans):(f.m??40);
+function err(f){if(!vis(f))return'';const v=String(ans[f.k]??'').trim();
+ if(!v)return f.r?(f.o?'Valitse jokin vaihtoehto.':'Pakollinen kenttä.'):'';
+ if(f.re&&!f.re.test(v))return f.e;
+ if(f.t==='n'){const x=+v;if(!Number.isInteger(x)||x<f.min||x>f.max)return`Anna kokonaisluku väliltä ${f.min}–${f.max}.`}
+ const m=f.t==='a'?mn(f):0;return v.length<m?`Kirjoita vähintään ${m} merkkiä (nyt ${v.length}).`:''}
+const sd=s=>vf(s).every(f=>!err(f)),sa=s=>vf(s).some(f=>ans[f.k]),ready=()=>S.every(sd)&&consent;
+const pct=()=>{const a=S.flatMap(vf).filter(f=>f.r);return a.length?Math.round(100*a.filter(f=>!err(f)).length/a.length):0};
+
+/* ===== NÄKYMÄT ===== */
+const tag=g=>`<span class="tag${g==='IC'?' ic':''}">[ ${g} ]</span>`;
+function field(f){const v=ans[f.k]??'',id='f_'+f.k;let c;
+ if(f.t==='t'||f.t==='n')c=`<input class="in" id="${id}" data-k="${f.k}" type="${f.t==='n'?'number':'text'}"${f.t==='n'?` min="${f.min}" max="${f.max}" inputmode="numeric"`:''} placeholder="${esc(f.p||'')}" value="${esc(v)}" autocomplete="off">`;
+ else if(f.t==='a')c=`<textarea class="in" id="${id}" data-k="${f.k}" maxlength="${f.x||1200}" placeholder="Kirjoita vastauksesi tähän…"${f.q?' style="min-height:230px"':''}>${esc(v)}</textarea><div class="ct"><span data-m="${f.k}"></span><span data-c="${f.k}"></span></div>`;
+ else if(f.t==='s')c=`<div class="dd" data-k="${f.k}"><button type="button" class="in dd-b" id="${id}" aria-haspopup="listbox"><span${v?'':' class="ph"'}>${esc(v||'Valitse…')}</span></button><ul role="listbox">${f.o.map(o=>`<li role="option" data-v="${esc(o)}"${o===v?' class="sel"':''}>${esc(o)}</li>`).join('')}</ul></div>`;
+ else c=`<div class="rg" role="radiogroup">${f.o.map(o=>`<label class="rd"><input type="radio" name="${f.k}" value="${esc(o)}" data-k="${f.k}"${o===v?' checked':''}><i></i><span>${esc(o)}</span></label>`).join('')}</div>`;
+ return`<div class="fd${f.r?' rq':''}" data-f="${f.k}"${vis(f)?'':' hidden'}><label class="l" for="${id}">${esc(f.l)}</label>${f.q?`<p class="sit">${esc(f.q)}</p>`:''}${f.h?`<p class="hn">${esc(f.h)}</p>`:''}${c}<div class="er"></div></div>`}
+const secView=(s,i)=>`<section class="ia"><header class="hd"><div class="mt"><span class="no">Osio ${s.n} / ${String(S.length).padStart(2,'0')}</span>${tag(s.g)}</div><h1>${s.t}</h1><p class="ds">${s.d}</p></header>${s.f.map(field).join('')}<div class="act">${i?'<button class="bt gh" data-act="prev">Edellinen</button>':'<span></span>'}<button class="bt" data-act="next">${i<S.length-1?'Seuraava':'Tarkista hakemus'}</button></div></section>`;
+const revView=()=>{const bad=S.filter(s=>!sd(s)).map(s=>s.n);
+return`<section class="ia"><header class="hd"><div class="mt"><span class="no">Yhteenveto</span>${tag('TARKISTUS')}</div><h1>Tarkista hakemuksesi</h1><p class="ds">Käy vastaukset läpi. Voit palata muokkaamaan mitä tahansa osiota ennen lähettämistä.</p>${ans.sr?`<p class="hn" style="margin-top:12px">Kokemustaso: ${tier(ans)}. Kysymykset ja vastausten vähimmäispituudet on mukautettu tasolle, jotta arviointi on kaikille reilu.</p>`:''}</header>
+${bad.length?`<div class="wn">Keskeneräiset osiot: ${bad.join(', ')}. Täydennä ne ennen lähettämistä.</div>`:''}
+<div class="time-card"><span>Aikaa käytetty hakemuksen täyttämiseen</span><b id="form-time">${formatElapsed()}</b></div>
+${S.map((s,i)=>`<div class="rv"><div class="rh"><div>${tag(s.g)}<h2>${s.n} ${s.t}</h2></div><button class="bt gh sm" data-go="${i}">Muokkaa</button></div><dl>${vf(s).map(f=>{const v=ans[f.k],e=err(f);return`<div><dt>${esc(f.l)}</dt><dd>${v?esc(v):'–'}${e?`<em>${esc(e)}</em>`:''}</dd></div>`}).join('')}</dl></div>`).join('')}
+<label class="rd ck"><input type="checkbox" id="cons"${consent?' checked':''}><i></i><span>${esc(PORTAL.consentText)}</span></label>
+<div class="act"><button class="bt gh" data-act="prev">Takaisin</button><button class="bt" id="sub" data-act="submit"${ready()?'':' disabled'}>Lähetä hakemus</button></div></section>`};
+const okView=()=>`<section class="ok ia"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="46" stroke="#024a85" stroke-width="2"/><path d="M30 52l14 14 27-30" stroke="#00adb4" stroke-width="3"/></svg><h1>Hakemus lähetetty</h1><p class="ds">Kiitos hakemuksestasi${ans.nm?', '+esc(ans.nm.trim().split(/\s+/)[0]):''}. ${esc(PORTAL.successMessage)}</p><div class="rf">Hakemustunnus<b>${done.ref}</b></div>${CFG.webhookUrl?'':'<p class="hn">Demo-tila: webhook-osoitetta ei ole määritetty, joten hakemus ei lähtenyt minnekään.</p>'}<div><button class="bt" data-act="new">Aloita uusi hakemus</button></div></section>`;
+const nb=(i,n,t,g,c)=>`<button data-go="${i}" class="${c}${i===cur?' on':''}"${i===cur?' aria-current="step"':''}><span class="nn">${n}</span><span class="nt">${t}<small>[ ${g} ]</small></span><i class="st"></i></button>`;
+function nav(){const p=pct();$('#pc').textContent=p+'%';$('#pb').style.width=p+'%';$('.side').classList.toggle('fin',!!done);
+ $('#nv').innerHTML=S.map((s,i)=>nb(i,s.n,s.t,s.g,sd(s)?'done':sa(s)?'part':'')).concat(nb(S.length,'07','Yhteenveto','TARKISTUS',p===100?'done':'')).join('')}
+function elapsedMs(){return Math.max(0,Date.now()-formStartedAt)}
+function formatElapsed(){const s=Math.floor(elapsedMs()/1000),h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),sec=String(s%60).padStart(2,'0');return h+':'+m+':'+sec}
+function updateFormTimer(){const el=$('#form-time');if(el)el.textContent=formatElapsed()}
+function render(){clearInterval(timeTimer);timeTimer=null;$('#main').innerHTML=(done?okView():cur<S.length?secView(S[cur],cur):revView())+(done?'':`<footer class="mf"><span id="sv">${esc(stx)}</span><button class="lk" data-act="reset">Nollaa hakemus</button></footer>`);
+ if(!done&&cur<S.length)S[cur].f.forEach(f=>{f.t==='a'&&upd(f.k);touched[f.k]&&showErr(f)});
+ if(!done&&cur===S.length){updateFormTimer();timeTimer=setInterval(updateFormTimer,1000)}
+ nav()}
+function upd(k){const f=FM[k],n=String(ans[k]??'').length,m=mn(f),a=$('[data-m="'+k+'"]'),c=$('[data-c="'+k+'"]');if(!a)return;a.textContent=m?(n<m?'Vähintään '+m+' merkkiä':'✓ Riittävä pituus'):'Vapaaehtoinen';c.textContent=n+' / '+(f.x||1200);c.className=n>(f.x||1200)*.9?'wn2':''}
+function showErr(f){const w=$('[data-f="'+f.k+'"]');if(!w)return;const e=touched[f.k]?err(f):'';w.classList.toggle('bad',!!e);w.querySelector('.er').textContent=e}
+const syncVis=()=>S[cur].f.forEach(f=>{if(f.i){const w=$('[data-f="'+f.k+'"]');if(w){w.hidden=!vis(f);f.t==='a'&&upd(f.k)}}});
+function pick(d,v){const k=d.dataset.k,b=d.querySelector('.dd-b span');ans[k]=v;touched[k]=1;b.textContent=v;b.className='';d.querySelectorAll('li').forEach(l=>l.classList.toggle('sel',l.dataset.v===v));showErr(FM[k]);syncVis();save();nav()}
+
+/* ===== TALLENNUS, TOAST, MODAL ===== */
+function save(){if(done)return;clearTimeout(tm);tm=setTimeout(()=>{st.set(CFG.key,JSON.stringify({a:ans,c:cur,t:Date.now(),startedAt:formStartedAt}));stx='Tallennettu '+new Date().toLocaleTimeString('fi-FI',{hour:'2-digit',minute:'2-digit'});const e=$('#sv');if(e)e.textContent=stx},300)}
+const toast=m=>{const e=$('#ts');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)};
+const ask=(t,m,ok)=>new Promise(r=>{const d=$('#md');d.innerHTML=`<div class="mb" role="dialog" aria-modal="true"><h3>${t}</h3><p>${m}</p><div class="ma"><button class="bt gh" data-r="0">Peruuta</button><button class="bt" data-r="1">${ok}</button></div></div>`;d.classList.add('on');
+ const c=v=>{d.classList.remove('on');d.onclick=null;document.removeEventListener('keydown',k);r(v)},k=e=>e.key==='Escape'&&c(false);
+ document.addEventListener('keydown',k);d.onclick=e=>{const b=e.target.closest('[data-r]');if(b)c(b.dataset.r==='1');else if(e.target===d)c(false)};d.querySelector('[data-r="1"]').focus()});
+
+/* ===== TOIMINNOT ===== */
+function go(i){cur=Math.max(0,Math.min(S.length,i));save();render();window.scrollTo({top:0,behavior:'smooth'});const o=$('#nv .on');o&&o.scrollIntoView({inline:'center',block:'nearest'})}
+function next(){const s=S[cur],v=s.f.filter(vis);v.forEach(f=>{touched[f.k]=1;showErr(f)});const bad=v.find(f=>err(f));
+ if(bad){const w=$('[data-f="'+bad.k+'"]');w.scrollIntoView({behavior:'smooth',block:'center'});const e=w.querySelector('input,textarea,button');e&&e.focus({preventScroll:true});toast('Tarkista korostetut kentät.');return}go(cur+1)}
+const _refPrefix = PORTAL.unitName.replace(/[^A-Z0-9]/gi,'').toUpperCase().slice(0,4) + '-';
+const payload=()=>({ref:_refPrefix+Date.now().toString(36).toUpperCase().slice(-6),at:new Date().toISOString(),tier:tier(ans),elapsedMs:elapsedMs(),elapsed:formatElapsed(),answers:Object.fromEntries(S.flatMap(vf).map(f=>[f.k,ans[f.k]||''])),sections:S.map(s=>({id:s.n,title:s.t,tag:s.g,answers:vf(s).map(f=>({key:f.k,q:f.l,prompt:f.q||'',a:ans[f.k]||''}))}))});
+/* ===== DISCORD WEBHOOK ===== */
+/*
+ * Viestit: 1) yhteenveto-embed  2) yksi embed per osio
+ * Discord-rajat: max 10 embeddiä per viesti, max 25 kenttää per embed,
+ *                kenttäarvo max 1 024 merkkiä, embed-otsikko max 256 merkkiä.
+ */
+async function discordPost(body){
+  const r=await fetch(CFG.webhookUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);
+  // Discord rate-limits webhooks at 30 req/min; small delay avoids 429 on burst
+  await new Promise(res=>setTimeout(res,600));
+}
+
+function buildSummaryEmbed(p){
+  const dc=ans.dc||'–', nm=ans.nm||'–', age=ans.age||'–', ca=ans.ca||'–', nat=ans.nat||'–', tier_=p.tier;
+  const tierLabel={tulokas:'🟡 Tulokas',keskitaso:'🟠 Keskitaso',kokenut:'🟢 Kokenut'}[tier_]||tier_;
+  return{
+    title: SETTINGS.discordEmoji + '  Uusi hakemus vastaanotettu',
+    description:`**Hakemustunnus:** \`${p.ref}\`\nHakemus on saapunut ja odottaa käsittelyä.`,
+    color:0x024a85,
+    timestamp:p.at,
+    thumbnail: SETTINGS.discordThumbnailUrl ? {url: SETTINGS.discordThumbnailUrl} : undefined,
+    fields:[
+      {name:'Discord',value:dc,inline:true},
+      {name:'Hahmon nimi',value:nm,inline:true},
+      {name:'OOC ikä',value:String(age),inline:true},
+      {name:'Hahmon ikä',value:String(ca),inline:true},
+      {name:'Kansalaisuus',value:nat,inline:true},
+      {name:'Kokemustaso (Serious RP)',value:tierLabel,inline:true},
+      {name:'Täyttöaika',value:p.elapsed,inline:true},
+    ],
+    footer:{text: PORTAL.unitName + ' Rekrytointi  •  '+p.ref},
+  };
+}
+
+function buildSectionEmbed(s,p,isLast){
+  const tagLabel={'OOC':'[ OOC ]','IC':'[ IC ]','TARKISTUS':'[ TARKISTUS ]'}[s.tag]||s.tag;
+  const fields=s.answers
+    .filter(a=>a.a&&a.a.trim())
+    .slice(0,24)
+    .map(a=>({
+      name:a.q.slice(0,80),
+      value:(a.a.trim().slice(0,1020)+(a.a.trim().length>1020?'…':''))||'–',
+    }));
+  if(!fields.length)fields.push({name:'(Ei vastauksia tässä osiossa)',value:'–'});
+  return{
+    title:`${s.id} / ${String(S.length).padStart(2,'0')}  ${s.title}  ${tagLabel}`,
+    color:s.tag==='IC'?0x00adb4:0x024a85,
+    fields,
+    ...(isLast?{footer:{text:'Ref: '+p.ref+'  •  '+PORTAL.unitName+' Rekrytointi'},timestamp:p.at}:{}),
+  };
+}
+
+/* ===== AI DETECTION ===== */
+async function runAiCheck(p) {
+  const key = (typeof window.GROQ_API_KEY !== 'undefined' && window.GROQ_API_KEY) ? window.GROQ_API_KEY : '';
+  if (!key) return null;
+
+  // Only scan visible textarea answers long enough to be meaningful
+  const answers = p.sections
+    .flatMap(s => s.answers)
+    .filter(a => a.a && a.a.trim().length >= 80);
+
+  if (!answers.length) return null;
+
+  // Single prompt: numbered list, capped at 400 chars per answer to save tokens
+  const numbered = answers
+    .map((a, i) => `[${i + 1}] ${a.a.trim().slice(0, 400)}`)
+    .join('\n');
+
+  const systemPrompt =
+    'You are an AI-writing detector. For each numbered answer, ' +
+    'output ONLY a JSON array of objects with keys "i" (1-based index) and ' +
+    '"s" (integer 0-100, where 100 = certainly AI-written, 0 = certainly human). ' +
+    'Signs of AI: unnaturally perfect structure, generic phrasing, lack of ' +
+    'personal voice, overly formal language, suspiciously on-topic prose. ' +
+    'Output nothing except the raw JSON array, no markdown.';
+
+  let raw;
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + key,
+      },
+      body: JSON.stringify({
+        model: 'llama-3.1-8b-instant',
+        temperature: 0,
+        max_tokens: answers.length * 20 + 20,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user',   content: numbered },
+        ],
+      }),
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    raw = json.choices?.[0]?.message?.content?.trim() || '';
+  } catch { return null; }
+
+  let scores;
+  try {
+    scores = JSON.parse(raw.replace(/^```[a-z]*\n?|```$/gm, '').trim());
+  } catch { return null; }
+
+  return scores.map(entry => ({
+    label: (answers[entry.i - 1]?.q || '?').slice(0, 60),
+    score: Math.min(100, Math.max(0, Math.round(Number(entry.s)))),
+  }));
+}
+
+function buildAiEmbed(results, ref) {
+  if (!results || !results.length) return null;
+
+  const overall = Math.round(results.reduce((s, r) => s + r.score, 0) / results.length);
+  const flag  = overall >= 70 ? '🔴' : overall >= 40 ? '🟡' : '🟢';
+  const label = overall >= 70 ? 'Todennäköisesti tekoäly' : overall >= 40 ? 'Epäselvä' : 'Todennäköisesti ihminen';
+
+  const fields = results.map(r => ({
+    name:  r.label,
+    value: `${r.score >= 70 ? '🔴' : r.score >= 40 ? '🟡' : '🟢'} ${r.score}/100`,
+    inline: true,
+  })).slice(0, 24);
+
+  return {
+    title: `${flag}  Tekoälytarkistus  –  ${label}`,
+    description:
+      `**Kokonaispistemäärä: ${overall} / 100**\n` +
+      `0 = varmasti ihminen  •  100 = varmasti tekoäly\n` +
+      `*Tulos on arvio, ei todiste. Rekrytointitiimi tekee lopullisen päätöksen.*`,
+    color: overall >= 70 ? 0xc0392b : overall >= 40 ? 0xe67e22 : 0x27ae60,
+    fields,
+    footer: { text: 'Groq / llama-3.1-8b-instant  •  ' + ref },
+  };
+}
+
+async function send(p, aiResults) {
+  if (!CFG.webhookUrl) return;
+  const whoami = {
+    username: SETTINGS.discordUsername,
+    ...(SETTINGS.discordThumbnailUrl ? {avatar_url: SETTINGS.discordThumbnailUrl} : {}),
+  };
+  // AI embed goes in the same first message as the summary so it's immediately visible
+  const firstEmbeds = [buildSummaryEmbed(p)];
+  const aiEmbed = buildAiEmbed(aiResults, p.ref);
+  if (aiEmbed) firstEmbeds.push(aiEmbed);
+  await discordPost({...whoami, embeds: firstEmbeds});
+  for (let i = 0; i < p.sections.length; i++) {
+    await discordPost({...whoami, embeds: [buildSectionEmbed(p.sections[i], p, i === p.sections.length - 1)]});
+  }
+}
+
+async function submit() {
+  if (!ready()) return;
+  if (!await ask('Lähetetäänkö hakemus?', 'Lähetyksen jälkeen vastauksia ei voi enää muokata. Varmista, että kaikki tiedot ovat oikein.', 'Vahvista ja lähetä')) return;
+  const b = $('#sub');
+  b.disabled = true;
+  try {
+    b.textContent = (typeof window.GROQ_API_KEY !== 'undefined' && window.GROQ_API_KEY) ? 'Tarkistetaan…' : 'Lähetetään…';
+    const p = payload();
+    const aiResults = await runAiCheck(p);
+    b.textContent = 'Lähetetään…';
+    await send(p, aiResults);
+    done = p;
+    st.del(CFG.key);
+    st.set(CFG.key + ':sent', JSON.stringify({ref: p.ref, at: p.at}));
+    render();
+    window.scrollTo({top: 0});
+  } catch(e) {
+    b.disabled = false;
+    b.textContent = 'Lähetä hakemus';
+    toast('Lähetys epäonnistui. Yritä uudelleen.');
+  }
+}
+function clear(){ans={};touched={};consent=false;done=null;formStartedAt=Date.now();st.del(CFG.key);stx='Tallentuu automaattisesti';go(0)}
+async function reset(){if(await ask('Nollataanko hakemus?','Kaikki antamasi vastaukset poistetaan pysyvästi tästä selaimesta.','Nollaa hakemus')){clear();toast('Hakemus nollattu')}}
+const ACT={prev:()=>go(cur-1),next,submit,reset,new:clear};
+
+/* ===== TAPAHTUMAT ===== */
+document.addEventListener('click',e=>{const t=e.target,b=t.closest('.dd-b'),li=t.closest('.dd li'),g=t.closest('[data-go]'),a=t.closest('[data-act]');
+ if(!t.closest('.dd')||li||b)document.querySelectorAll('.dd.open').forEach(d=>{if(!b||d!==b.parentNode)d.classList.remove('open')});
+ if(b)b.parentNode.classList.toggle('open');if(li)pick(li.closest('.dd'),li.dataset.v);
+ if(g&&!done)go(+g.dataset.go);if(a&&ACT[a.dataset.act])ACT[a.dataset.act]()});
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.dd-b');if(!b)return;const d=b.parentNode,L=[...d.querySelectorAll('li')],i=L.findIndex(l=>l.classList.contains('sel'));
+ if(e.key==='Escape')d.classList.remove('open');
+ else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();pick(d,L[Math.max(0,Math.min(L.length-1,i+(e.key==='ArrowDown'?1:-1)))].dataset.v)}});
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(!k||t.type==='radio'||!FM[k])return;ans[k]=t.value;const f=FM[k];f.t==='a'&&upd(k);touched[k]&&showErr(f);if(f.t==='t')syncVis();save();nav()});
+document.addEventListener('change',e=>{const t=e.target,k=t.dataset&&t.dataset.k;
+ if(t.type==='radio'&&k){ans[k]=t.value;touched[k]=1;showErr(FM[k]);syncVis();save();nav()}
+ else if(t.id==='cons'){consent=t.checked;$('#sub').disabled=!ready()}});
+document.addEventListener('focusout',e=>{const t=e.target,k=t.dataset&&t.dataset.k;if(k&&FM[k]&&t.type!=='radio'){touched[k]=1;showErr(FM[k])}});
+
+/* ===== KÄYNNISTYS: palauta keskeneräinen hakemus ===== */
+try{const d=JSON.parse(st.get(CFG.key)||'null');if(d&&d.a&&typeof d.a==='object'&&Object.keys(d.a).length){ans=d.a;cur=Math.max(0,Math.min(S.length,+d.c||0));if(Number.isFinite(d.startedAt)&&d.startedAt>0)formStartedAt=d.startedAt;restored=true;stx='Palautettu tallennuksesta'}}catch(e){}
+render();restored&&toast('Keskeneräinen hakemus palautettu');
+</script>
+</body></html>
